@@ -6,12 +6,11 @@ FROM olist_orders_dataset
 GROUP BY order_status
 ORDER BY order_count DESC;
 
--- Orders per month
+-- Orders per month (all statuses, same as the notebook chart)
 SELECT 
     SUBSTR(order_purchase_timestamp, 1, 7) AS year_month,
     COUNT(*) AS order_count
 FROM olist_orders_dataset
-WHERE order_status = 'delivered'
 GROUP BY year_month
 ORDER BY year_month;
 
